@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse Adeptskil's professional training courses: leadership, soft skills, project management, agile, marketing, IT security, Azure, and more. Expert-led programs for career growth.">
+    <meta name="keywords" content="training courses, agile training, leadership courses, soft skills training, project management, business training, professional development">
+    <meta name="author" content="Adeptskil">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Courses - Adeptskil</title>
+    <link rel="icon" type="image/jpeg" href="images/FAVICON.jpg">
+    <link rel="apple-touch-icon" href="images/FAVICON.jpg">
+    <meta name="theme-color" content="#667eea">
+    <link rel="canonical" href="https://adeptskil.com/courses.html">
+    <meta property="og:description" content="Browse Adeptskil's professional training courses: leadership, soft skills, project management, agile, marketing, IT security, Azure, and more.">
+    <meta property="og:image" content="https://adeptskil.com/images/Logo%20with%20full%20name.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://adeptskil.com/images/Logo%20with%20full%20name.png">
+    <link rel="canonical" href="https://adeptskil.com/courses.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Courses page navbar with centered search bar */
+        .courses-navbar .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        .courses-navbar .nav-logo {
+            flex-shrink: 0;
+            margin-right: 0;
+        }
+        .navbar-search-container {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+        }
+        .navbar-search-box {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 999px;
+            width: 100%;
+            max-width: 500px;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .navbar-search-box:focus-within {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+        }
+        .navbar-search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+        .navbar-search-box input::placeholder {
+            color: #94a3b8;
+        }
+        .navbar-search-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .navbar-search-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .courses-navbar .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+        .courses-section {
+            padding-top: 180px;
+            margin-top: 0;
+        }
+        @media (max-width: 1200px) {
+            .courses-navbar .nav-container {
+                gap: 1.5rem;
+            }
+            .navbar-search-container {
+                max-width: 350px;
+            }
+            .courses-section {
+                padding-top: 160px;
+            }
+        }
+        @media (max-width: 992px) {
+            .courses-navbar .nav-container {
+                gap: 1rem;
+            }
+            .courses-section {
+                padding-top: 130px;
+            }
+        }
+        @media (max-width: 768px) {
+            .courses-section {
+                padding-top: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar courses-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration: none; display: flex; align-items: center;">
+                    <img src="images/Logo with full name.png" alt="Adeptskil Logo">
+                </a>
+            </div>
+            
+            <div class="navbar-search-container">
+                <form id="exactCourseSearch" class="navbar-search-box" role="search" autocomplete="off">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="exactSearchInput" placeholder="Search courses..." aria-label="Search courses">
+                    <button type="submit" class="navbar-search-btn" aria-label="Search"><i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="dropdown">
+                    <a href="courses.html" class="nav-link dropdown-toggle active">
+                        Courses <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="#leadership" class="dropdown-item">Leadership & Managerial Excellence</a>
+                        <a href="#soft-skills" class="dropdown-item">Soft Skills</a>
+                        <a href="#career" class="dropdown-item">Career Development Skills</a>
+                        <a href="#project" class="dropdown-item">Project Management</a>
+                        <a href="#agile" class="dropdown-item">Agile Practices & Leadership</a>
+                        <a href="#business" class="dropdown-item">Business Growth & Strategic Marketing</a>
+                        <a href="#security" class="dropdown-item">IT Security</a>
+                        <a href="#data" class="dropdown-item">Data Management & Power BI</a>
+                        <a href="#software" class="dropdown-item">Software Innovation & Emerging Technology</a>
+                        <a href="#cloud" class="dropdown-item">Cloud Computing & DevOps</a>
+                        <a href="#construction" class="dropdown-item">Construction & Quality Management</a>
+                        <a href="#azure" class="dropdown-item">Microsoft Azure</a>
+                    </div>
+                </div>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Removed -->
+
+    <!-- Course Filters -->
+    <section class="course-filters">
+        <div class="container">
+                <div class="filter-container">
+                    <!-- Filters and secondary search removed per request -->
+                </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <div class="container">
+            <!-- Leadership Section -->
+            <div style="margin-top: 2rem; margin-bottom: 1.5rem; padding-top: 1rem;" id="leadership">
+                <h2 style="font-size: 2rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; border-bottom: 3px solid #667eea; padding-bottom: 0.75rem;">Leadership &amp; Managerial Excellence</h2>
+                <p style="color: #64748b; font-size: 0.95rem;">Strategic leadership and team management courses</p>
+            </div>
+            <div class="courses-grid">
+... (file truncated)
