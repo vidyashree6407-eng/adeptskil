@@ -86,6 +86,35 @@
             margin-bottom: 0.5rem;
         }
 
+        .contact-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 24px rgba(102, 126, 234, 0.18);
+            margin-top: 1rem;
+        }
+
+        .contact-card .contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .contact-card .contact-list li {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .contact-card a {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
         .last-updated {
             background: #f0f4ff;
             padding: 1rem;
@@ -149,10 +178,10 @@
 
             <h2>4. Payment & Refunds</h2>
             <ul>
-                <li>Payment is required to confirm your training sessions</li>
-                <li>If you need to cancel within 48 hours before your scheduled session, we'll work with you on rescheduling</li>
-                <li>For corporate programs, refund eligibility depends on the contract terms—please check your agreement</li>
-                <li>No-show policies may apply; we recommend confirming your session in advance</li>
+                <li>Cancellations submitted at least 15 days before the scheduled course commencement are eligible for a full refund, less a 10% administrative fee which will be deducted from the refunded amount.</li>
+                <li>Cancellations submitted between 7 and 14 days prior to course commencement will receive a refund of 50% of the course fee.</li>
+                <li>Cancellations submitted within 7 days of the course commencement are not eligible for a refund, except in exceptional circumstances which may be considered at the sole discretion of management; supporting documentation may be required.</li>
+                <li>Requests to transfer enrollment to a future course date may be accommodated subject to availability and any applicable administrative charges.</li>
             </ul>
 
             <h2>5. Training Content & Materials</h2>
@@ -183,8 +212,17 @@
             <h2>11. We're Always Improving</h2>
             <p>As we grow, we might update these terms to better serve you. We'll always let you know about changes, and by continuing to use our service, you accept the updates.</p>
 
-            <h2>12. Questions?</h2>
-            <p>If you have questions about these terms, email us at info@adeptskil.com</p>
+            <h2>Contact Information</h2>
+            <p>If you have any questions about these Terms of Service or require clarification regarding our training services, please contact us using the details below.</p>
+
+            <div class="contact-card" role="contentinfo" aria-label="Contact information">
+                <ul class="contact-list">
+                    <li><strong>Email:</strong> <a href="mailto:info@adeptskil.com">info@adeptskil.com</a></li>
+                    <li><strong>Phone:</strong> <a href="tel:+16466248608">+1 (646) 624-8608</a></li>
+                    <li><strong>Availability:</strong> 24/7 Support</li>
+                    <li><strong>Address:</strong> New York, NY, USA</li>
+                </ul>
+            </div>
         </div>
     </div>
 
