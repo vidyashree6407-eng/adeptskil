@@ -20,6 +20,7 @@
     <link rel="canonical" href="https://adeptskil.com/contact.html">
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
         /* Keep only generic form/button and other sections; hero and contact layout come from styles.css */
         .contact-section {
@@ -485,6 +486,58 @@
                 </div>
             </div>
         </footer>
+        <script>
+            (function(){
+                // Initialize EmailJS when user provides their Public ID.
+                // Replace 'YOUR_PUBLIC_KEY' with your actual EmailJS public/user ID.
+                if(window.emailjs){
+                try{ emailjs.init('l8ayR9m2uuj6AzDGW'); }catch(e){console.warn('EmailJS init failed', e); }
+            }
+
+                // Simple form handler that sends form values to EmailJS template.
+                var form = document.getElementById('contactForm');
+                if(form){
+                    form.addEventListener('submit', function(e){
+                        e.preventDefault();
+                        var submitBtn = form.querySelector('button[type="submit"]');
+                        var successMsg = document.getElementById('successMsg');
+                        var errorMsg = document.getElementById('errorMsg');
+                        successMsg.style.display = 'none'; errorMsg.style.display = 'none';
+                        if(submitBtn) submitBtn.disabled = true;
+
+                        var templateParams = {
+                            from_name: document.getElementById('name').value || '',
+                            reply_to: document.getElementById('email').value || '',
+                            phone: document.getElementById('phone').value || '',
+                            inquiry_type: document.getElementById('inquiry-type').value || '',
+                            message: document.getElementById('message').value || ''
+                        };
+
+                        // Using provided Service ID and Template ID.
+                        if(window.emailjs){
+                            emailjs.send('service_tpn7p55', 'template_nty5bqo', templateParams)
+                            .then(function(response){
+                                if(successMsg){
+                                    successMsg.style.display = 'block';
+                                    try{ successMsg.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
+                                    // Auto-hide after 6 seconds
+                                    setTimeout(function(){ successMsg.style.display = 'none'; }, 6000);
+                                }
+                                form.reset();
+                                if(errorMsg) { errorMsg.style.display = 'none'; }
+                                if(submitBtn) submitBtn.disabled = false;
+                            }, function(err){
+                                if(errorMsg) { errorMsg.textContent = 'Failed to send message. Please try again later.'; errorMsg.style.display = 'block'; }
+                                if(submitBtn) submitBtn.disabled = false;
+                            });
+                        }else{
+                            if(errorMsg) { errorMsg.textContent = 'Email service not loaded.'; errorMsg.style.display = 'block'; }
+                            if(submitBtn) submitBtn.disabled = false;
+                        }
+                    });
+                }
+            })();
+        </script>
 
     <script src="script.js"></script>
     <script>
