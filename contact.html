@@ -378,7 +378,8 @@
             </div>
             <div style="margin-top:1.25rem; text-align:center; font-size:0.75rem; color:#64748b;">
                 <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-                    <span><i class="fas fa-envelope" style="color:#2563eb;"></i> info@adeptskil.com</span>
+                    <span><i class="fas fa-envelope" style="color:#2563eb;"></i> <a href="mailto:info@adeptskil.com" style="color:inherit; text-decoration:none;">info@adeptskil.com</a></span>
+                    <span><i class="fas fa-phone" style="color:#2563eb;"></i> <a href="tel:+16466248608" style="color:inherit; text-decoration:none;">+1 (646) 624-8608</a></span>
                     <span><i class="fas fa-clock" style="color:#2563eb;"></i> Available 24/7 Mon-Sun</span>
                 </div>
             </div>
@@ -505,13 +506,25 @@
                         successMsg.style.display = 'none'; errorMsg.style.display = 'none';
                         if(submitBtn) submitBtn.disabled = true;
 
-                        var templateParams = {
-                            from_name: document.getElementById('name').value || '',
-                            reply_to: document.getElementById('email').value || '',
-                            phone: document.getElementById('phone').value || '',
-                            inquiry_type: document.getElementById('inquiry-type').value || '',
-                            message: document.getElementById('message').value || ''
-                        };
+                        var templateParams = (function(){
+                            var name = (document.getElementById('name')||{value:''}).value || '';
+                            var email = (document.getElementById('email')||{value:''}).value || '';
+                            var phone = (document.getElementById('phone')||{value:''}).value || '';
+                            var inquiry = (document.getElementById('inquiry-type')||{value:''}).value || '';
+                            var message = (document.getElementById('message')||{value:''}).value || '';
+                            // Send multiple variable names so EmailJS template picks up whichever you used.
+                            return {
+                                from_name: name,
+                                name: name,
+                                reply_to: email,
+                                email: email,
+                                phone: phone,
+                                inquiry_type: inquiry,
+                                inquiryType: inquiry,
+                                query_type: inquiry,
+                                message: message
+                            };
+                        })();
 
                         // Using provided Service ID and Template ID.
                         if(window.emailjs){
