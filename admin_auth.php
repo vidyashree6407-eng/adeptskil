@@ -31,7 +31,6 @@ function getLoggedInUser() {
  */
 function logout() {
     session_destroy();
-    setcookie('admin_remember', '', time() - 3600, '/');
     header('Location: admin-login.html?error=logout');
     exit;
 }
@@ -60,10 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
         $_SESSION['admin_user'] = $username;
         $_SESSION['login_time'] = time();
         
-        // Set remember-me cookie if requested
-        if ($remember) {
-            setcookie('admin_remember', base64_encode($username . ':' . hash('sha256', $password . ADMIN_PASSWORD)), time() + 604800, '/');
-        }
+        // Remember-me feature disabled for security; do not set persistent cookies here.
         
         // Redirect to dashboard
         header('Location: admin_dashboard.php');
@@ -74,17 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
     }
 }
 
-// Check remember-me cookie
-if (!isLoggedIn() && isset($_COOKIE['admin_remember'])) {
-    $cookie_data = base64_decode($_COOKIE['admin_remember']);
-    list($cookie_user, $cookie_hash) = explode(':', $cookie_data);
-    
-    if ($cookie_user === ADMIN_USERNAME && $cookie_hash === hash('sha256', ADMIN_PASSWORD . ADMIN_PASSWORD)) {
-        $_SESSION['admin_logged_in'] = true;
-        $_SESSION['admin_user'] = $cookie_user;
-        $_SESSION['login_time'] = time();
-    }
-}
+// Remember-me cookie handling removed. Admin sessions rely on server-side session only.
 
 // Check session timeout
 if (isLoggedIn() && time() - $_SESSION['login_time'] > SESSION_TIMEOUT) {
