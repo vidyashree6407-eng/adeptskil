@@ -1,0 +1,87 @@
+{
+  "title": "Anger Management: Emotional Regulation for Professionals",
+  "category": "wellness",
+  "description": "A focused instructor-led program to equip professionals with practical emotional regulation strategies, conflict de-escalation techniques, and resilience skills for high-pressure workplaces.",
+  "heroImage": "/images/courses/anger-management-hero.jpg",
+  "price": "249",
+  "duration": "8 hours (2 sessions)",
+  "level": "All Levels",
+  "language": "English",
+  "deliveryMode": "Instructor-Led (In-person / Live Virtual)",
+  "certificate": "Certificate of Completion",
+  "lastUpdated": "2026-06-12",
+  "learners": 1240,
+  "modules": 6,
+  "rating": 4.7,
+  "completionRate": "78%",
+  "curriculum": [
+    {
+      "moduleNumber": 1,
+      "title": "Foundations of Emotional Awareness",
+      "description": "Understand the physiology and psychology of anger and emotional triggers.",
+      "duration": "1.5 hours",
+      "learningObjectives": ["Recognize triggers","Identify physical responses","Monitor emotional patterns"]
+    },
+    {
+      "moduleNumber": 2,
+      "title": "Cognitive Techniques for Regulation",
+      "description": "Cognitive reframing and thought-challenging techniques to reduce escalation.",
+      "duration": "1.25 hours",
+      "learningObjectives": ["Apply reframing","Practice adaptive thinking","Reduce automatic negative responses"]
+    },
+    {
+      "moduleNumber": 3,
+      "title": "Behavioural Strategies and De-escalation",
+      "description": "Practical exercises to manage behaviour and use de-escalation in the workplace.",
+      "duration": "1.25 hours",
+      "learningObjectives": ["Use time-outs","Apply de-escalation scripts","Practice role-play"]
+    },
+    {
+      "moduleNumber": 4,
+      "title": "Communication & Conflict Resolution",
+      "description": "Assertive communication and conflict resolution frameworks for professional settings.",
+      "duration": "1.5 hours",
+      "learningObjectives": ["Use assertive language","Structure difficult conversations","Negotiate outcomes"]
+    },
+    {
+      "moduleNumber": 5,
+      "title": "Stress Management & Resilience",
+      "description": "Techniques to manage cumulative stress and build resilience for sustained performance.",
+      "duration": "1.25 hours",
+      "learningObjectives": ["Apply micro-practices","Design a resilience plan","Monitor recovery"]
+    },
+    {
+      "moduleNumber": 6,
+      "title": "Integration & Workplace Application",
+      "description": "Practical simulations and an action plan to apply learning on the job.",
+      "duration": "1.5 hours",
+      "learningObjectives": ["Create action plan","Simulate workplace scenarios","Measure progress"]
+    }
+  ],
+  "learningOutcomes": ["Practical emotional regulation","Improved conflict de-escalation","Stronger communication","Enhanced resilience","Better team collaboration","Reduced workplace incidents","Professional conduct under pressure","Practical coping strategies"],
+  "trainer": {
+    "name": "Dr. Aisha Rahman",
+    "photo": "/images/trainers/aisha-rahman.jpg",
+    "designation": "Organizational Psychologist & Executive Coach",
+    "experience": "14 years",
+    "bio": "Dr. Rahman specialises in workplace behaviour change, leadership coaching, and building psychological safety in teams. She has delivered programmes across technology and financial services for executives and front-line leaders.",
+    "linkedin": "https://www.linkedin.com/in/aisharahman"
+  },
+  "testimonials": [
+    { "name": "Priya Kumar", "photo": "/images/users/priya.jpg", "country": "India", "rating": 5, "review": "Transformational learning—helped me manage team conflicts calmly and professionally." },
+    { "name": "Michael Lee", "photo": "/images/users/michael.jpg", "country": "USA", "rating": 5, "review": "Practical tools that I used immediately after the workshop. Highly recommended." }
+  ],
+  "relatedCourses": [
+    { "title": "Stress Management & Resilience", "image": "/images/courses/stress-resilience.jpg", "short": "Build resilience and sustain performance.", "link": "/courses.html" },
+    { "title": "Communication for Leaders", "image": "/images/courses/communication-leaders.jpg", "short": "Master assertive communication for leaders.", "link": "/courses.html" }
+  ],
+  "faq": [
+    { "q": "Who should take this course?", "a": "Professionals who want to improve workplace emotional regulation, leaders, HR practitioners, and team members facing high-pressure roles." },
+    { "q": "Do I receive a certificate?", "a": "Yes — participants receive an official Adeptskil Certificate of Completion after successfully completing the course." },
+    { "q": "Is this instructor-led?", "a": "Yes — the course is delivered by an experienced facilitator with live instruction and practical exercises." },
+    { "q": "Will recordings be available?", "a": "Recordings are available to enrolled participants for a limited time depending on the delivery mode." },
+    { "q": "How do I access the course?", "a": "After payment you receive an email with access instructions and session links for virtual delivery or venue details for in-person." },
+    { "q": "What happens after payment?", "a": "You receive instant confirmation and details by email, plus instructions to join the sessions." }
+  ],
+  "paypalLink": "https://www.paypal.com/checkoutnow?token=REPLACE_WITH_ACTUAL_TOKEN"
+}

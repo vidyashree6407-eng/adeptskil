@@ -289,6 +289,116 @@ p, li, a, button, input, textarea {
         overflow-x: hidden;
     }
     
+
+/* Courses grid and card styles - responsive, reusable, equal-height cards */
+.courses-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+    grid-auto-rows: 1fr; /* ensure grid items stretch to equal height */
+}
+
+.course-card {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* important for equal-height layout */
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09);
+}
+
+.course-image {
+    padding: 1rem 1rem 0.5rem;
+    font-size: 1.5rem;
+    color: #667eea; /* brand color */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.course-content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+}
+
+.course-category {
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: none;
+}
+
+.course-title {
+    font-size: 1.05rem;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.course-description {
+    color: #475569;
+    font-size: 0.95rem;
+    margin: 0.25rem 0 0;
+    /* clamp description to 3 lines (2-3 lines requirement) */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.course-meta {
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+.course-footer {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.enroll-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #ffffff;
+    border: none;
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.enroll-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.18);
+}
+
+/* Responsive column counts */
+@media (max-width: 1200px) {
+    .courses-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 992px) {
+    .courses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .courses-grid { grid-template-columns: 1fr; }
+}
+
     .page-search .container {
         padding: 0 0.875rem;
         width: 100%;

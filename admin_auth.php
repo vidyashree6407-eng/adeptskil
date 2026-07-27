@@ -31,7 +31,7 @@ function getLoggedInUser() {
  */
 function logout() {
     session_destroy();
-    header('Location: admin-login.html?error=logout');
+    header('Location: index.html?error=logout');
     exit;
 }
 
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
         header('Location: admin_dashboard.php');
         exit;
     } else {
-        header('Location: admin-login.html?error=invalid');
+        header('Location: index.html?error=invalid');
         exit;
     }
 }
@@ -78,8 +78,8 @@ if (isLoggedIn() && time() - $_SESSION['login_time'] > SESSION_TIMEOUT) {
 }
 
 // Redirect if trying to access admin page without login
-if (!isLoggedIn() && basename($_SERVER['PHP_SELF']) !== 'admin-login.html' && strpos($_SERVER['PHP_SELF'], 'admin') !== false) {
-    header('Location: admin-login.html?error=unauthorized');
+if (!isLoggedIn() && strpos($_SERVER['PHP_SELF'], 'admin') !== false) {
+    header('Location: index.html?error=unauthorized');
     exit;
 }
 ?>

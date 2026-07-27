@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course — Adeptskil</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <!-- Nav copied from site to preserve exact markup -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/index.html" style="text-decoration: none; display: flex; align-items: center;">
+                    <img src="/images/Logo with full name.png" alt="Adeptskil Logo">
+                </a>
+                </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="/index.html" class="nav-link active">Home</a>
+                <a href="/about.html" class="nav-link">About</a>
+                <div class="dropdown">
+                    <a href="/courses.html" class="nav-link dropdown-toggle">
+                        All Courses <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="/courses.html#leadership" class="dropdown-item">Leadership & Managerial Excellence</a>
+                        <a href="/courses.html#career" class="dropdown-item">Career Development Skills</a>
+                        <a href="/courses.html#soft-skills" class="dropdown-item">Soft Skills</a>
+                        <a href="/courses.html#project" class="dropdown-item">Project Management</a>
+                        <a href="/courses.html#business" class="dropdown-item">Business Growth & Strategic Marketing</a>
+                        <a href="/courses.html#agile" class="dropdown-item">Agile Practices & Leadership</a>
+                        <a href="/courses.html#security" class="dropdown-item">IT Security</a>
+                        <a href="/courses.html#data" class="dropdown-item">Data Management & Power BI</a>
+                        <a href="/courses.html#software" class="dropdown-item">Software Innovation & Emerging Technology</a>
+                        <a href="/courses.html#cloud" class="dropdown-item">Cloud Computing & DevOps</a>
+                        <a href="/courses.html#construction" class="dropdown-item">Construction & Quality Management</a>
+                        <a href="/courses.html#azure" class="dropdown-item">Microsoft Azure</a>
+                    </div>
+                </div>
+                
+                <a href="/contact.html" class="nav-link">Contact</a>
+                <div class="social-media-icons">
+                    <a href="https://www.facebook.com/adeptskil" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook" aria-label="Visit our Facebook page">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/adeptskil" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn" aria-label="Visit our LinkedIn page">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://www.instagram.com/adeptskil" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram" aria-label="Visit our Instagram page">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="root"></div>
+
+    <!-- Footer will be rendered by React to ensure it matches site exactly -->
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -208,7 +208,7 @@ function isValidPhone(phone) {
 function initializeCourseFilters() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const courseCards = document.querySelectorAll('.course-card');
-    const searchInput = document.querySelector('#courseSearch');
+    const searchInput = document.querySelector('#courseSearch') || document.querySelector('#exactSearchInput') || document.querySelector('#coursePageSearchInput');
     
     // Ensure each course card has a stable id generated from its title
     courseCards.forEach(card => {
@@ -281,6 +281,17 @@ function initializeCourseFilters() {
                 navigateToExactCourse(this.value);
             }
         });
+
+        // If the page has a top search form (exactCourseSearch), bind submit to navigate
+        const exactForm = document.getElementById('exactCourseSearch');
+        if (exactForm) {
+            exactForm.addEventListener('submit', function(ev) {
+                ev.preventDefault();
+                const inputEl = document.getElementById('exactSearchInput');
+                const val = inputEl && inputEl.value ? inputEl.value.trim() : '';
+                if (val) navigateToExactCourse(val);
+            });
+        }
     }
 
     // Apply initial filter/search from URL params if provided
@@ -612,3 +623,18 @@ window.AdeptskilJS = {
     performHeaderSearch,
     coursePageSearch
 };
+
+// Enroll handler: navigate to course-specific page or to the generic enrollment page
+function enrollCourse(title) {
+    const t = (title || '').trim();
+    if (!t) return;
+    const key = t.toLowerCase();
+    // Add mappings for course-specific pages here
+    const slug = key.replace(/[^a-z0-9\-]/g, '').replace(/\s+/g,'-');
+    // Route to the React course page using the slug as a query param
+    const courseAppUrl = 'course-page/index.html?course=' + encodeURIComponent(slug);
+    window.location.href = courseAppUrl;
+}
+
+// Expose for inline onclick handlers
+window.enrollCourse = enrollCourse;

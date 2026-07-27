@@ -1,0 +1,5 @@
+[33mf213f3a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Add course sections and cards through Azure; backup saved
+[33m6e7f90f[m[33m ([m[1;33mtag: [m[1;33msavepoint-2026-07-14[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32msnapshot/savepoint-2026-07-14[m[33m)[m Secure PayPal return: don't pass personal data in URL parameters
+[33md233378[m Allow all HTTP methods to thank-you.html for PayPal POST redirects
+[33m73185fc[m Change PayPal form to use GET instead of POST method
+[33mae68c4f[m Restore CNAME for GitHub Pages

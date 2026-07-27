@@ -189,7 +189,7 @@ If you have any questions, please contact us at info@adeptskil.com
 Best regards,
 Adeptskil Team
 
-© 2024 Adeptskil. All rights reserved.
+© 2025-2026 Adeptskil Innovations Private Limited. All rights reserved.
 HTML;
 }
 
@@ -316,12 +316,11 @@ Email: $email
 
 Your enrollment is now active. You have full access to course materials and resources.
 
-If you have any questions, please contact us at info@adeptskil.com
 
 Best regards,
 Adeptskil Team
 
-© 2024 Adeptskil. All rights reserved.
+© 2025-2026 Adeptskil Innovations Private Limited. All rights reserved.
 HTML;
 }
 

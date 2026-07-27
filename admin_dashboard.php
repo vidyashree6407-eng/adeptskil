@@ -9,7 +9,7 @@ require_once(__DIR__ . '/config.php');
 
 // Check if logged in
 if (!isLoggedIn()) {
-    header('Location: admin-login.html?error=unauthorized');
+    header('Location: index.html?error=unauthorized');
     exit;
 }
 

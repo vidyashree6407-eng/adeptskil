@@ -1,0 +1,49 @@
+{
+  "courses": [
+    {
+      "id": "anger-management",
+      "title": "Anger Management",
+      "slug": "anger-management",
+      "shortDescription": "Practical one-day workshop to recognise triggers and manage anger effectively.",
+      "description": "This practical one-day workshop helps participants recognise triggers, manage physiological responses, and apply evidence-based techniques to de-escalate anger in professional and personal contexts.",
+      "heroImage": "/images/anger-management-hero.jpg",
+      "duration": "1 Day",
+      "level": "All",
+      "language": "English",
+      "deliveryMode": "Classroom / Virtual",
+      "certificateIncluded": true,
+      "learners": 1234,
+      "modules": 4,
+      "rating": 4.7,
+      "completionRate": "92%",
+      "curriculum": [
+        {"title":"Understanding anger and its impacts","duration":"45 mins"},
+        {"title":"Physiology and breathing techniques","duration":"30 mins"},
+        {"title":"Assertive communication","duration":"60 mins"},
+        {"title":"Role-plays and action planning","duration":"85 mins"}
+      ],
+      "learningOutcomes": [
+        "Identify personal anger triggers",
+        "Use de-escalation techniques",
+        "Apply communication strategies",
+        "Create a personal action plan"
+      ],
+      "whoShouldAttend": ["Managers","Team Leads","HR Professionals","Anyone seeking self-regulation skills"],
+      "whyChoose": ["Experienced trainers","Practical exercises","Corporate-ready approaches"],
+      "benefits": ["Reduced workplace conflicts","Improved communication","Better team dynamics"],
+      "certificate": {"title":"Adeptskil Completion Certificate","description":"Issued upon successful completion."},
+      "trainer": {"name":"Priya Nair","bio":"Experienced organizational psychologist and trainer.","image":"/images/trainers/priya.jpg"},
+      "testimonials": [{"name":"Ravi","text":"Practical and transformative"}],
+      "faqs": [{"q":"Is this course suitable for beginners?","a":"Yes, it's designed for all levels."}],
+      "relatedCourses": ["conflict-management","emotional-intelligence"],
+      "paypalLink": "https://www.paypal.com/checkoutnow?token=EXAMPLE_TOKEN_ANGER"
+    },
+    {
+      "id": "conflict-management",
+      "title": "Conflict Management",
+      "slug": "conflict-management",
+      "shortDescription": "Manage and resolve workplace conflict effectively.",
+      "paypalLink": "https://www.paypal.com/checkoutnow?token=EXAMPLE_TOKEN_CONFLICT"
+    }
+  ]
+}

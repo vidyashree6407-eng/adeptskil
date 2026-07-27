@@ -138,7 +138,6 @@ html_parts.append('''            </div>
                     <ul>
                         <li><a href="privacy-policy.html">Privacy Policy</a></li>
                         <li><a href="terms-of-service.html">Terms of Service</a></li>
-                        <li><a href="privacy-policy.html">Cookie Policy</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
