@@ -1,0 +1,324 @@
+<!doctype html>
+<!--
+  Anger Management Workshop page
+  Template notes: change image paths, PDF, prices, and `paymentLink` in the script to reuse for other courses.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Anger Management — AdeptSkil</title>
+  <meta name="description" content="Professional Anger Management workshop: learn practical strategies, self-regulation, and conflict resolution skills.">
+  <meta name="theme-color" content="#667eea">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220cc;
+      --glass: rgba(255,255,255,0.06);
+      --primary:#667eea; /* branding */
+      --secondary:#764ba2;
+      --muted:#94a3b8;
+      --accent-gradient: linear-gradient(135deg,var(--primary),var(--secondary));
+      --radius:14px;
+      --container:1100px;
+      --glass-border: rgba(255,255,255,0.06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,#071029 0%, #081029 50%);color:#e6eef8;line-height:1.5;-webkit-font-smoothing:antialiased}
+    .site{max-width:var(--container);margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;background:var(--accent-gradient);display:inline-grid;place-items:center;border-radius:10px;box-shadow:0 6px 20px rgba(102,126,234,0.18)}
+    .logo svg{width:22px;height:22px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:#fff}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;padding:36px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:34px;border-radius:18px;backdrop-filter: blur(8px);box-shadow:0 6px 30px rgba(3,8,23,0.6);border:1px solid var(--glass-border)}
+    .kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--primary);font-weight:700;margin-bottom:12px}
+    h1{margin:0 0 12px;font-size:28px}
+    p.lead{color:var(--muted);margin:0 0 20px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-download{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.08)}
+    .btn-enroll{background:var(--accent-gradient);color:#fff;box-shadow:0 8px 30px rgba(102,126,234,0.18)}
+
+    .hero-visual{border-radius:16px;overflow:hidden;min-height:300px;box-shadow:0 10px 40px rgba(2,6,23,0.7)}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* two-column details */
+    .two-col{display:grid;grid-template-columns:480px 1fr;gap:28px;margin-top:28px}
+    .two-col img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+    .info-card{background:var(--card);padding:22px;border-radius:14px}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+    .meta{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px}
+
+    /* Icon cards */
+    .icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:22px}
+    .icon-card{background:var(--glass);padding:18px;border-radius:12px;display:flex;gap:12px;align-items:flex-start;transition:transform .22s ease, box-shadow .22s ease}
+    .icon-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(3,8,23,0.6)}
+
+    .outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+    .check{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center}
+
+    /* Curriculum timeline / accordion */
+    .accordion{margin-top:18px}
+    details{background:var(--card);padding:12px;border-radius:12px;margin-bottom:10px}
+    summary{cursor:pointer;font-weight:700}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+    .price-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+    .price-card:hover{transform:translateY(-6px)}
+    .price-card.selected{box-shadow:0 18px 60px rgba(102,126,234,0.14);border:1px solid rgba(102,126,234,0.24)}
+
+    .payment-summary{background:var(--glass);padding:16px;border-radius:12px;margin-top:14px}
+
+    /* FAQs & contact */
+    .faqs details{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;margin-bottom:10px}
+
+    footer{margin-top:36px;padding:22px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media(max-width:1100px){.hero{grid-template-columns:1fr 360px}.two-col{grid-template-columns:1fr}.pricing{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:720px){.hero{grid-template-columns:1fr}.hero-visual{min-height:220px}.pricing{grid-template-columns:1fr}.site{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:800">Adeptskil</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Professional Training & Courses</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <div class="kicker">Upcoming Workshop</div>
+          <h1>Anger Management</h1>
+          <p class="lead">In today’s high-pressure work environments, managing emotions effectively is essential for maintaining healthy relationships, making sound decisions, and achieving professional success. This course helps participants understand the root causes of anger and develop practical techniques to manage it effectively.</p>
+          <div class="cta">
+            <a class="btn btn-download" href="Anger Management (2).pdf" download>Download Curriculum</a>
+            <a class="btn btn-enroll" href="enrollment.html?course=Anger%20Management">Enroll Now</a>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="meta">Duration: 1 Day (8 Training Hours)</div>
+            <div class="meta">Delivery: Instructor-led Training – Classroom / Live Virtual / In-house</div>
+            <div class="meta">Certificate: Course Completion Certificate – Issued by AdeptSkil</div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <img src="images/Anger%20Management.png" alt="Professional facilitator guiding anger management workshop">
+        </div>
+      </section>
+
+      <section class="two-col">
+        <aside class="info-card" aria-labelledby="overview-title">
+          <h2 id="overview-title">Workshop Overview</h2>
+          <p>This intensive workshop equips participants with cognitive-behavioral techniques, breathing and grounding exercises, and interpersonal communication tools to prevent escalation and foster resilience.</p>
+
+          <div class="info-grid">
+            <div class="meta"><strong>Purpose</strong><div style="color:var(--muted);margin-top:6px">Reduce reactive responses, build self-control</div></div>
+            <div class="meta"><strong>Duration</strong><div style="color:var(--muted);margin-top:6px">8 Training Hours (1 Day)</div></div>
+            <div class="meta"><strong>Delivery Mode</strong><div style="color:var(--muted);margin-top:6px">Instructor-led Training – Classroom / Live Virtual / In-house</div></div>
+            <div class="meta"><strong>Certificate</strong><div style="color:var(--muted);margin-top:6px">Course Completion Certificate – Issued by AdeptSkil</div></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Target Audience</strong>
+            <p style="color:var(--muted);margin:6px 0 0">Employees, team leads, HR professionals, counselors, and anyone wanting to manage anger effectively.</p>
+          </div>
+
+          
+        </aside>
+      </section>
+
+      <section>
+        <h2 style="margin-top:28px">Who Should Attend</h2>
+        <p style="margin-top:12px;color:var(--muted)">This course is ideal for:</p>
+        <ul style="margin-top:8px;color:var(--muted);line-height:1.6">
+          <li>Professionals working in high-pressure environments</li>
+          <li>Managers and Team Leaders</li>
+          <li>Customer-facing roles</li>
+          <li>HR and People Management Professionals</li>
+          <li>Individuals looking to improve emotional control</li>
+          <li>Anyone interested in developing Anger Management skills</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 style="margin-top:28px">Learning Outcomes</h2>
+        <p style="margin-top:12px;color:var(--muted)">By the end of this course, participants will be able to:</p>
+        <ul style="margin-top:8px;color:var(--muted);line-height:1.6">
+          <li>Understand the causes and impact of anger</li>
+          <li>Identify personal anger triggers and emotional patterns</li>
+          <li>Apply techniques to manage anger effectively</li>
+          <li>Use cognitive restructuring to control negative thinking</li>
+          <li>Communicate assertively in challenging situations</li>
+          <li>Practice relaxation techniques to reduce stress</li>
+          <li>Develop healthier emotional and behavioral responses</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 style="margin-top:28px">Workshop Curriculum</h2>
+        <div class="accordion">
+          <details open>
+            <summary>Module 1 — Understanding Anger</summary>
+            <p style="color:var(--muted);margin-top:8px">Definitions, myths, and the science of anger.</p>
+          </details>
+          <details>
+            <summary>Module 2 — Triggers & Early Warning Signs</summary>
+            <p style="color:var(--muted);margin-top:8px">Identifying triggers and physiological cues.</p>
+          </details>
+          <details>
+            <summary>Module 3 — Regulation Techniques</summary>
+            <p style="color:var(--muted);margin-top:8px">CBT strategies, breathing, and grounding.</p>
+          </details>
+          <details>
+            <summary>Module 4 — Communication & De-escalation</summary>
+            <p style="color:var(--muted);margin-top:8px">Assertiveness, active listening, and conflict resolution.</p>
+          </details>
+          <div style="margin-top:10px">
+            <a class="btn btn-download" href="Anger Management (2).pdf" download>Download Full Brochure (PDF)</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="margin-top:28px">Workshop Details</h2>
+        <div class="info-grid" style="margin-top:10px">
+          <div class="meta"><strong>Duration</strong><div style="color:var(--muted);margin-top:6px">8 Training Hours (1 Day)</div></div>
+          <div class="meta"><strong>Language</strong><div style="color:var(--muted);margin-top:6px">English</div></div>
+          <div class="meta"><strong>Credits</strong><div style="color:var(--muted);margin-top:6px">8 Professional Development Credits</div></div>
+          <div class="meta"><strong>Prerequisites</strong><div style="color:var(--muted);margin-top:6px">None</div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="margin-top:28px">Pricing</h2>
+        <div class="pricing" id="pricing">
+          <div class="price-card" data-plan="Standard Fee" data-amount="1195"> <strong>Standard Fee</strong><div style="color:var(--muted);margin-top:8px">₹1195</div></div>
+          <div class="price-card" data-plan="Early Bird Fee" data-amount="1145"> <strong>Early Bird Fee</strong><div style="color:var(--muted);margin-top:8px">₹1145</div></div>
+          <div class="price-card" data-plan="Live Virtual Standard Fee" data-amount="995"> <strong>Live Virtual Standard Fee</strong><div style="color:var(--muted);margin-top:8px">₹995</div></div>
+          <div class="price-card" data-plan="Live Virtual Early Bird Fee" data-amount="895"> <strong>Live Virtual Early Bird Fee</strong><div style="color:var(--muted);margin-top:8px">₹895</div></div>
+        </div>
+
+        <div class="payment-summary" id="paymentSummary" aria-live="polite">
+          <div><strong>Selected Plan:</strong> <span id="selectedPlan">None</span></div>
+          <div style="margin-top:6px"><strong>Total:</strong> <span id="selectedAmount">₹0</span></div>
+          <div style="margin-top:12px">
+            <button id="payBtn" class="btn btn-enroll" disabled>Proceed to Payment</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="margin-top:28px">Frequently Asked Questions</h2>
+        <div class="faqs">
+          <details>
+            <summary>Who should attend?</summary>
+            <p style="color:var(--muted);margin-top:8px">Anyone seeking practical anger management skills.</p>
+          </details>
+          <details>
+            <summary>Is there a certificate?</summary>
+            <p style="color:var(--muted);margin-top:8px">Yes, participants receive a certificate on completion.</p>
+          </details>
+          <details>
+            <summary>Can we request an in-house session?</summary>
+            <p style="color:var(--muted);margin-top:8px">Yes — contact us for corporate pricing and scheduling.</p>
+          </details>
+        </div>
+      </section>
+
+      <section style="margin-top:28px">
+        <h2>Contact & Registration Help</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px">
+          <div class="meta"><strong>Email</strong><div style="color:var(--muted);margin-top:6px">info@adeptskil.com</div></div>
+          <div class="meta"><strong>Phone</strong><div style="color:var(--muted);margin-top:6px">+1 6466248608</div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; <span id="year"></span> Adeptskil</div>
+      <div style="color:var(--muted)">Made with care — professional learning solutions</div>
+    </footer>
+  </div>
+
+  <script>
+    // Template JS: update these variables to reuse page
+    const paymentLink = 'https://www.paypal.com/paypalme/YOUR_PAYPAL_LINK'; // <-- replace with configured PayPal link
+
+    // Progressive enhancement: smooth scroll for in-page links
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Pricing selection logic
+    const priceCards = document.querySelectorAll('.price-card');
+    const selectedPlanEl = document.getElementById('selectedPlan');
+    const selectedAmountEl = document.getElementById('selectedAmount');
+    const payBtn = document.getElementById('payBtn');
+
+    priceCards.forEach(card => {
+      card.addEventListener('click', () => {
+        priceCards.forEach(c=>c.classList.remove('selected'));
+        card.classList.add('selected');
+        const plan = card.dataset.plan || 'Plan';
+        const amount = parseFloat(card.dataset.amount) || 0;
+        selectedPlanEl.textContent = plan;
+        selectedAmountEl.textContent = amount ? '₹' + amount : 'Contact us';
+        if(amount>0){
+          payBtn.disabled = false;
+          payBtn.dataset.amount = amount;
+          payBtn.dataset.plan = plan;
+        } else {
+          payBtn.disabled = true;
+          payBtn.removeAttribute('data-amount');
+        }
+      });
+    });
+
+    // Proceed to Payment handler
+    payBtn.addEventListener('click', ()=>{
+      const amount = payBtn.dataset.amount;
+      if(!amount){return alert('Please select a payable plan.');}
+      // Redirect with plan and amount as query params (merchant handles on return)
+      const url = new URL(paymentLink);
+      url.searchParams.set('amount', amount);
+      url.searchParams.set('item_name', payBtn.dataset.plan || 'Course');
+      window.location.href = url.toString();
+    });
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accessible accordion polyfill: ensure keyboard support (details/summary is supported widely)
+    // Lightweight improvements: close other details when one opens
+    document.querySelectorAll('details').forEach((d) => {
+      d.addEventListener('toggle', (e)=>{
+        if(d.open){
+          document.querySelectorAll('details').forEach(x=>{ if(x!==d) x.open = false });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
