@@ -211,7 +211,8 @@
           <div style="margin-top:12px">
             <button id="payBtn" class="btn btn-enroll" disabled>Proceed to Payment</button>
           </div>
-          <div id="paypal-button-container" style="margin-top:12px"></div>
+          <p id="paypal-usd-note" style="display:none;font-size:0.78rem;color:var(--muted);margin-top:6px;text-align:center">PayPal processes payment in USD. Your bank converts automatically.</p>
+          <div id="paypal-button-container" style="margin-top:12px;display:none"></div>
         </div>
       </section>
 
@@ -289,11 +290,17 @@
       if(baseAmount>0){
         payBtn.disabled = false;
         payBtn.dataset.amount = converted.toFixed(2);
+        payBtn.dataset.usdAmount = baseAmount.toFixed(2); // always USD base for PayPal charge
         payBtn.dataset.plan = plan;
         payBtn.dataset.currency = targetCurrency;
+        document.getElementById('paypal-button-container').style.display = 'block';
+        const note = document.getElementById('paypal-usd-note');
+        note.style.display = targetCurrency !== 'USD' ? 'block' : 'none';
       } else {
         payBtn.disabled = true;
         payBtn.removeAttribute('data-amount');
+        payBtn.removeAttribute('data-usd-amount');
+        document.getElementById('paypal-button-container').style.display = 'none';
       }
     }
 
@@ -361,19 +368,19 @@
       paypal.Buttons({
         style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'pay' },
         createOrder: function(data, actions){
-          const amount = payBtn.dataset.amount;
-          const plan = payBtn.dataset.plan || '';
-          const currency = payBtn.dataset.currency || currencySelect.value || 'USD';
-          // PayPal supports USD, CAD, AUD natively — INR falls back to USD equivalent
-          const paypalCurrency = ['USD','CAD','AUD'].includes(currency) ? currency : 'USD';
-          if(!amount) { alert('Please select a payable plan.'); return; }
+          const usdAmount = payBtn.dataset.usdAmount;
+          const plan = payBtn.dataset.plan || 'Anger Management Training';
+          if(!usdAmount) {
+            return Promise.reject(new Error('Please select a plan first'));
+          }
           return fetch('create_paypal_order.php', {
             method: 'POST',
             headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({ amount: amount, currency: paypalCurrency, item_name: 'Anger Management Training - ' + plan })
+            // Always charge USD — PayPal SDK loaded with currency=USD
+            body: JSON.stringify({ amount: usdAmount, currency: 'USD', item_name: 'Anger Management Training - ' + plan })
           }).then(res=>res.json()).then(data=>{
             if(data.id) return data.id;
-            throw new Error('Could not create order');
+            throw new Error(data.error || 'Could not create order');
           });
         },
         onApprove: function(data, actions){
