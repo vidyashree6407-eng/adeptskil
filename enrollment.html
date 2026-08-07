@@ -428,9 +428,9 @@
             
             // Store enrollment in database BEFORE payment
             storeEnrollmentInDatabase(enrollmentId);
-        }
-        
-        // Store enrollment in database via AJAX
+        });
+
+        // Store enrollment in database via AJAX (outer scope so addEventListener closes cleanly)
         async function storeEnrollmentInDatabase(enrollmentId) {
             try {
                 console.log('✓ Storing enrollment in database:', enrollmentId);
@@ -472,7 +472,6 @@
                 errorMsg.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error processing enrollment. Please try again.';
             }
         }
-        });
 
         // Setup PayPal Smart Buttons with server-side order creation
         async function setupPayPalForm(enrollmentId) {
