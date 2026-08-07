@@ -104,9 +104,23 @@ try {
     ]);
 
     // Send confirmation email (non-blocking)
-    error_log("ENROLLMENT API: Calling sendConfirmationEmail for $email");
-    sendConfirmationEmail($fullName, $email, $course, $amount, $invoice);
-    error_log("ENROLLMENT API: sendConfirmationEmail completed for $email");
+    // For PayPal pending enrollments we defer final customer confirmation
+    // until payment capture/webhook confirms payment. Still notify admin.
+    try {
+        if ($payment_method === 'paypal' && $payment_status === 'pending') {
+            $adminSubject = "ENROLLMENT PENDING PAYMENT: $course - $fullName";
+            $adminBody = "A new enrollment was created and awaits PayPal payment.\n\n" .
+                "Invoice: $invoice\nStudent: $fullName\nEmail: $email\nAmount: $amount\nCourse: $course\n";
+            sendEmail(ADMIN_EMAIL, $adminSubject, nl2br(htmlspecialchars($adminBody)), ADMIN_EMAIL, $email);
+            error_log("ENROLLMENT API: Admin notified for pending PayPal enrollment $invoice");
+        } else {
+            error_log("ENROLLMENT API: Calling sendConfirmationEmail for $email");
+            sendConfirmationEmail($fullName, $email, $course, $amount, $invoice);
+            error_log("ENROLLMENT API: sendConfirmationEmail completed for $email");
+        }
+    } catch (Exception $e) {
+        error_log('ENROLLMENT API: Email send error: ' . $e->getMessage());
+    }
 
     // Return success with enrollment ID
     http_response_code(200);

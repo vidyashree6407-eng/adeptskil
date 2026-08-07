@@ -262,6 +262,7 @@
                     <i class="fab fa-paypal"></i> Pay with PayPal
                 </button>
             </form>
+            <div id="paypal-button-container" style="margin-top:20px;"></div>
             <p style="color: #64748b; font-size: 0.85rem; margin-top: 15px; text-align: center;">
                 You will be redirected to PayPal to complete your payment securely
             </p>
@@ -473,35 +474,13 @@
         }
         });
 
-        // Setup PayPal form with enrollment data
-        function setupPayPalForm(enrollmentId) {
-            console.log('✓ Setting up PayPal form with enrollment ID:', enrollmentId);
-            
-            const form = document.getElementById('paypalForm');
-            
-            // Get domain info
+        // Setup PayPal Smart Buttons with server-side order creation
+        async function setupPayPalForm(enrollmentId) {
+            console.log('✓ Setting up PayPal Smart Buttons with enrollment ID:', enrollmentId);
+
             const baseUrl = window.location.origin;
-            const isProduction = baseUrl.includes('adeptskil.com');
-            
-            // Simple return to thank-you.html - NO parameters exposed
-            const returnUrl = baseUrl + '/thank-you.html';
-            const cancelUrl = baseUrl + '/enrollment.html';
-            
-            // Merchant IDs
-            const sandboxMerchant = 'sb-besoe49191096@business.example.com';
-            const productionMerchant = 'info@adeptskil.com';
-            const merchantId = isProduction ? productionMerchant : sandboxMerchant;
-            
-            console.log('PayPal configuration:', {
-                baseUrl,
-                merchantId,
-                course: enrollmentData.course,
-                amount: enrollmentData.price,
-                returnUrl
-            });
-            
-            // Set PayPal form fields
-            document.getElementById('paypalBusiness').value = merchantId;
+
+            // Populate fallback form fields (kept for legacy fallback)
             document.getElementById('paypalItemName').value = 'Course Enrollment: ' + enrollmentData.course;
             document.getElementById('paypalAmount').value = enrollmentData.price.toFixed(2);
             document.getElementById('paypalCurrency').value = 'USD';
@@ -512,21 +491,73 @@
                 fullName: enrollmentData.fullName,
                 price: enrollmentData.price
             });
-            
-            // Set return URLs - NO query parameters
-            // PayPal will add its own parameters (like PayerID), but we don't pass customer data
-            document.getElementById('paypalReturn').value = returnUrl;
-            document.getElementById('paypalCancel').value = cancelUrl;
-            document.getElementById('paypalNotifyUrl').value = baseUrl + '/ipn_handler.php';
-            
-            console.log('✓ PayPal form configured');
-            console.log('✓ Ready to submit to PayPal');
-            
-            // Set PayPal endpoint
-            if (isProduction) {
-                form.action = 'https://www.paypal.com/cgi-bin/webscr';
-            } else {
-                form.action = 'https://www.sandbox.paypal.com/cgi-bin/webscr';
+
+            try {
+                // Load config to get client id and currency
+                const cfgResp = await fetch('get_enrollment_config.php');
+                const cfg = await cfgResp.json();
+                const clientId = cfg.paypal_client_id || '';
+                const currency = cfg.currency || 'USD';
+
+                if (!clientId) {
+                    console.warn('PayPal client id not configured. Falling back to classic redirect form.');
+                    return;
+                }
+
+                // Dynamically load PayPal SDK
+                const script = document.createElement('script');
+                script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=${encodeURIComponent(currency)}`;
+                script.async = true;
+                script.onload = () => {
+                    // Render buttons
+                    if (typeof paypal === 'undefined' || !paypal.Buttons) {
+                        console.error('PayPal SDK failed to load or Buttons not available');
+                        return;
+                    }
+
+                    paypal.Buttons({
+                        createOrder: async function(data, actions) {
+                            // Request server to create order
+                            const resp = await fetch('create_paypal_order.php', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    amount: enrollmentData.price,
+                                    currency: currency,
+                                    item_name: 'Course Enrollment: ' + enrollmentData.course,
+                                    invoice: enrollmentId
+                                })
+                            });
+                            const j = await resp.json();
+                            if (j.id) return j.id;
+                            throw new Error('Failed to create PayPal order');
+                        },
+                        onApprove: async function(data, actions) {
+                            // Capture the order on the server
+                            const resp = await fetch('capture_paypal_order.php', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ orderID: data.orderID, invoice: enrollmentId })
+                            });
+                            const j = await resp.json();
+                            if (j.status && (j.status === 'COMPLETED' || j.status === 'PAYER_ACTION_REQUIRED')) {
+                                // Payment succeeded — redirect to thank you
+                                window.location.href = baseUrl + '/thank-you.html?invoice=' + encodeURIComponent(enrollmentId);
+                            } else {
+                                showError('Payment not completed. Please contact support.');
+                            }
+                        },
+                        onError: function(err) {
+                            console.error('PayPal Buttons error:', err);
+                            showError('Payment failed to initialize. Please try again.');
+                        }
+                    }).render('#paypal-button-container');
+                };
+                document.head.appendChild(script);
+
+            } catch (err) {
+                console.error('Error setting up PayPal Buttons:', err);
+                // Let the fallback form remain visible
             }
         }
 
