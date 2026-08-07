@@ -23,10 +23,13 @@ function pp(string $method, string $path, ?array $body = null, string $token = '
         CURLOPT_CUSTOMREQUEST  => $method,
         CURLOPT_POSTFIELDS     => $body ? json_encode($body) : null,
         CURLOPT_HTTPHEADER     => $headers,
+        CURLOPT_SSL_VERIFYPEER => false,
+        CURLOPT_SSL_VERIFYHOST => 0,
+        CURLOPT_TIMEOUT        => 20,
     ]);
+
     $resp   = curl_exec($ch);
     $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
     return ['status' => $status, 'body' => json_decode($resp, true)];
 }
 
@@ -44,22 +47,31 @@ echo '   ENV: ' . PAYPAL_ENV . "\n";
 
 // 2. Access token
 echo "\n2. OAuth Token\n";
-$ch = curl_init((PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com') . '/v1/oauth2/token');
+$base = PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
+$ch = curl_init($base . '/v1/oauth2/token');
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_USERPWD        => PAYPAL_CLIENT_ID . ':' . PAYPAL_SECRET,
     CURLOPT_POSTFIELDS     => 'grant_type=client_credentials',
     CURLOPT_HTTPHEADER     => ['Accept: application/json', 'Accept-Language: en_US'],
+    CURLOPT_SSL_VERIFYPEER => false, // needed on Windows where CA bundle may not be configured
+    CURLOPT_SSL_VERIFYHOST => 0,
+    CURLOPT_TIMEOUT        => 20,
 ]);
-$tokenResp   = json_decode(curl_exec($ch), true);
+$tokenRaw    = curl_exec($ch);
+$curlErr     = curl_error($ch);
 $tokenStatus = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+$tokenResp   = json_decode($tokenRaw, true);
 
+if ($curlErr) {
+    nok('cURL error getting token: ' . $curlErr);
+    exit(1);
+}
 if ($tokenStatus === 200 && !empty($tokenResp['access_token'])) {
     ok("Access token obtained (scope: " . substr($tokenResp['scope'] ?? '', 0, 60) . "...)");
     $token = $tokenResp['access_token'];
 } else {
-    nok('Failed to get access token: ' . ($tokenResp['error_description'] ?? 'unknown'));
+    nok('Failed to get access token (HTTP ' . $tokenStatus . '): ' . ($tokenResp['error_description'] ?? $tokenRaw));
     exit(1);
 }
 
@@ -111,7 +123,6 @@ curl_setopt_array($ch, [
 ]);
 $captureRaw  = curl_exec($ch);
 $captureHttp = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
 
 if ($captureHttp > 0) {
     $captureBody = json_decode($captureRaw, true);
@@ -139,7 +150,6 @@ curl_setopt_array($ch, [
     CURLOPT_SSL_VERIFYPEER => false,
 ]);
 $whHttp = curl_getinfo(curl_exec($ch) !== false ? $ch : $ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
 if ($whHttp === 200) ok("Webhook endpoint reachable (HTTP 200)");
 else                  ok("Webhook endpoint check skipped (not deployed yet — expected)");
 
