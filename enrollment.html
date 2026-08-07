@@ -242,11 +242,13 @@
                 <i class="fas fa-credit-card"></i> Payment Method
             </h3>
             <div style="background: #f0f4ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
-                <p style="color: #667eea; font-weight: 600; margin-bottom: 10px;">Course Fee: <span id="courseCurrency">$</span><span id="coursePrice">-</span></p>
-                <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 8px;">Duration: <span id="courseDuration">-</span> days</p>
+                <p style="color: #2d3748; font-weight: 600; margin-bottom: 6px; font-size: 1rem;"><span id="paymentCourseName">-</span></p>
+                <p style="color: #667eea; font-weight: 700; margin-bottom: 6px; font-size: 1.2rem;">Course Fee: <span id="courseCurrency">$</span><span id="coursePrice">-</span></p>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 4px;">Duration: <span id="courseDuration">-</span> days</p>
                 <p style="color: #64748b; font-size: 0.9rem;">Pay securely with PayPal (USD)</p>
             </div>
-            <form id="paypalForm" action="https://www.paypal.com/cgi-bin/webscr" method="get" style="text-align: center;">
+            <!-- Legacy redirect form — hidden by default; shown only if Smart Buttons fail -->
+            <form id="paypalForm" action="https://www.paypal.com/cgi-bin/webscr" method="get" style="display:none; text-align: center;">
                 <input type="hidden" name="cmd" value="_xclick">
                 <input type="hidden" name="business" id="paypalBusiness" value="info@adeptskil.com">
                 <input type="hidden" name="item_name" id="paypalItemName" value="">
@@ -262,7 +264,11 @@
                     <i class="fab fa-paypal"></i> Pay with PayPal
                 </button>
             </form>
-            <div id="paypal-button-container" style="margin-top:20px;"></div>
+            <div id="paypal-button-container" style="margin-top:20px; min-height:55px;">
+                <div id="paypal-loading" style="text-align:center; padding:14px; color:#667eea;">
+                    <i class="fas fa-spinner fa-spin"></i> Loading PayPal&hellip;
+                </div>
+            </div>
             <p style="color: #64748b; font-size: 0.85rem; margin-top: 15px; text-align: center;">
                 You will be redirected to PayPal to complete your payment securely
             </p>
@@ -420,8 +426,11 @@
             const headerP = document.querySelector('.enrollment-header p');
             if (headerP) headerP.style.display = 'none';
             paymentSection.style.display = 'block';
-            
-            console.log('✓ Payment section shown');
+
+            // Populate payment summary immediately — don't wait for API
+            document.getElementById('paymentCourseName').textContent = enrollmentData.course;
+            document.getElementById('coursePrice').textContent = enrollmentData.price.toFixed(2);
+            document.getElementById('courseCurrency').textContent = '$';
             
             // Generate enrollment ID and setup PayPal form
             const enrollmentId = 'ENR-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
@@ -500,6 +509,8 @@
 
                 if (!clientId) {
                     console.warn('PayPal client id not configured. Falling back to classic redirect form.');
+                    document.getElementById('paypal-loading').style.display = 'none';
+                    document.getElementById('paypalForm').style.display = 'block';
                     return;
                 }
 
@@ -507,7 +518,12 @@
                 const script = document.createElement('script');
                 script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=${encodeURIComponent(currency)}`;
                 script.async = true;
+                script.onerror = () => {
+                    document.getElementById('paypal-loading').style.display = 'none';
+                    document.getElementById('paypalForm').style.display = 'block';
+                };
                 script.onload = () => {
+                    document.getElementById('paypal-loading').style.display = 'none';
                     // Render buttons
                     if (typeof paypal === 'undefined' || !paypal.Buttons) {
                         console.error('PayPal SDK failed to load or Buttons not available');
@@ -556,7 +572,8 @@
 
             } catch (err) {
                 console.error('Error setting up PayPal Buttons:', err);
-                // Let the fallback form remain visible
+                document.getElementById('paypal-loading').style.display = 'none';
+                document.getElementById('paypalForm').style.display = 'block';
             }
         }
 
