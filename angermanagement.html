@@ -37,7 +37,7 @@
     nav a:hover{color:#fff}
 
     /* HERO */
-    .hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;padding:36px 0}
+    .hero{display:grid;grid-template-columns:1fr 560px;gap:28px;align-items:center;padding:36px 0}
     .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:34px;border-radius:18px;backdrop-filter: blur(8px);box-shadow:0 6px 30px rgba(3,8,23,0.6);border:1px solid var(--glass-border)}
     .kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--primary);font-weight:700;margin-bottom:12px}
     h1{margin:0 0 12px;font-size:28px}
@@ -47,7 +47,7 @@
     .btn-download{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.08)}
     .btn-enroll{background:var(--accent-gradient);color:#fff;box-shadow:0 8px 30px rgba(102,126,234,0.18)}
 
-    .hero-visual{border-radius:16px;overflow:hidden;min-height:300px;box-shadow:0 10px 40px rgba(2,6,23,0.7)}
+    .hero-visual{border-radius:16px;overflow:hidden;min-height:380px;box-shadow:0 10px 40px rgba(2,6,23,0.7)}
     .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
 
     /* two-column details */
@@ -84,8 +84,8 @@
     footer{margin-top:36px;padding:22px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
 
     /* Responsive */
-    @media(max-width:1100px){.hero{grid-template-columns:1fr 360px}.two-col{grid-template-columns:1fr}.pricing{grid-template-columns:repeat(2,1fr)} }
-    @media(max-width:720px){.hero{grid-template-columns:1fr}.hero-visual{min-height:220px}.pricing{grid-template-columns:1fr}.site{padding:18px}}
+    @media(max-width:1100px){.hero{grid-template-columns:1fr 440px}.two-col{grid-template-columns:1fr}.pricing{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:720px){.hero{grid-template-columns:1fr}.hero-visual{min-height:300px}.pricing{grid-template-columns:1fr}.site{padding:18px}}
   </style>
 </head>
 <body>
@@ -142,10 +142,7 @@
             <div class="meta"><strong>Certificate</strong><div style="color:var(--muted);margin-top:6px">Course Completion Certificate – Issued by AdeptSkil</div></div>
           </div>
 
-          <div style="margin-top:12px">
-            <strong>Target Audience</strong>
-            <p style="color:var(--muted);margin:6px 0 0">Employees, team leads, HR professionals, counselors, and anyone wanting to manage anger effectively.</p>
-          </div>
+          
 
           
         </aside>
@@ -178,30 +175,7 @@
         </ul>
       </section>
 
-      <section>
-        <h2 style="margin-top:28px">Workshop Curriculum</h2>
-        <div class="accordion">
-          <details open>
-            <summary>Module 1 — Understanding Anger</summary>
-            <p style="color:var(--muted);margin-top:8px">Definitions, myths, and the science of anger.</p>
-          </details>
-          <details>
-            <summary>Module 2 — Triggers & Early Warning Signs</summary>
-            <p style="color:var(--muted);margin-top:8px">Identifying triggers and physiological cues.</p>
-          </details>
-          <details>
-            <summary>Module 3 — Regulation Techniques</summary>
-            <p style="color:var(--muted);margin-top:8px">CBT strategies, breathing, and grounding.</p>
-          </details>
-          <details>
-            <summary>Module 4 — Communication & De-escalation</summary>
-            <p style="color:var(--muted);margin-top:8px">Assertiveness, active listening, and conflict resolution.</p>
-          </details>
-          <div style="margin-top:10px">
-            <a class="btn btn-download" href="Anger Management (2).pdf" download>Download Full Brochure (PDF)</a>
-          </div>
-        </div>
-      </section>
+      
 
       <section>
         <h2 style="margin-top:28px">Workshop Details</h2>
@@ -215,11 +189,20 @@
 
       <section>
         <h2 style="margin-top:28px">Pricing</h2>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px">
+          <label style="color:var(--muted);font-weight:700">Currency:</label>
+          <select id="currencySelect" style="padding:8px;border-radius:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.06)">
+            <option value="USD" selected>USD ($)</option>
+            <option value="CAD">CAD (CA$)</option>
+            <option value="AUD">AUD (A$)</option>
+          </select>
+        </div>
+
         <div class="pricing" id="pricing">
-          <div class="price-card" data-plan="Standard Fee" data-amount="1195"> <strong>Standard Fee</strong><div style="color:var(--muted);margin-top:8px">₹1195</div></div>
-          <div class="price-card" data-plan="Early Bird Fee" data-amount="1145"> <strong>Early Bird Fee</strong><div style="color:var(--muted);margin-top:8px">₹1145</div></div>
-          <div class="price-card" data-plan="Live Virtual Standard Fee" data-amount="995"> <strong>Live Virtual Standard Fee</strong><div style="color:var(--muted);margin-top:8px">₹995</div></div>
-          <div class="price-card" data-plan="Live Virtual Early Bird Fee" data-amount="895"> <strong>Live Virtual Early Bird Fee</strong><div style="color:var(--muted);margin-top:8px">₹895</div></div>
+          <div class="price-card" data-plan="Standard Fee" data-amount="299" data-currency="USD"> <strong>Standard Fee</strong><div class="card-price-display" style="color:var(--muted);margin-top:8px">$299</div></div>
+          <div class="price-card" data-plan="Early Bird Fee" data-amount="249" data-currency="USD"> <strong>Early Bird Fee</strong><div class="card-price-display" style="color:var(--muted);margin-top:8px">$249</div></div>
+          <div class="price-card" data-plan="Live Virtual Standard Fee" data-amount="545" data-currency="USD"> <strong>Live Virtual Standard Fee</strong><div class="card-price-display" style="color:var(--muted);margin-top:8px">$545</div></div>
+          <div class="price-card" data-plan="Live Virtual Early Bird Fee" data-amount="445" data-currency="USD"> <strong>Live Virtual Early Bird Fee</strong><div class="card-price-display" style="color:var(--muted);margin-top:8px">$445</div></div>
         </div>
 
         <div class="payment-summary" id="paymentSummary" aria-live="polite">
@@ -228,6 +211,7 @@
           <div style="margin-top:12px">
             <button id="payBtn" class="btn btn-enroll" disabled>Proceed to Payment</button>
           </div>
+          <div id="paypal-button-container" style="margin-top:12px"></div>
         </div>
       </section>
 
@@ -271,30 +255,82 @@
     // Progressive enhancement: smooth scroll for in-page links
     document.documentElement.style.scrollBehavior = 'smooth';
 
-    // Pricing selection logic
+    // Pricing selection logic with currency handling
     const priceCards = document.querySelectorAll('.price-card');
     const selectedPlanEl = document.getElementById('selectedPlan');
     const selectedAmountEl = document.getElementById('selectedAmount');
     const payBtn = document.getElementById('payBtn');
+    const currencySelect = document.getElementById('currencySelect');
+
+    // Conversion rates from USD (base)
+    const ratesUsd = {
+      USD: 1,
+      CAD: 1.36,
+      AUD: 1.55
+    };
+
+    const currencySymbols = { USD: '$', CAD: 'CA$', AUD: 'A$' };
+
+    function convertAmount(amount, fromCurrency, toCurrency){
+      if(fromCurrency === toCurrency) return amount;
+      // Normalise to USD first, then convert to target
+      const toUsd = ratesUsd[fromCurrency] ? amount / ratesUsd[fromCurrency] : amount;
+      return toUsd * (ratesUsd[toCurrency] || 1);
+    }
+
+    function updateSelectedDisplay(card){
+      const plan = card.dataset.plan || 'Plan';
+      const baseAmount = parseFloat(card.dataset.amount) || 0;
+      const baseCurrency = card.dataset.currency || 'USD';
+      const targetCurrency = currencySelect.value || 'USD';
+      const converted = convertAmount(baseAmount, baseCurrency, targetCurrency);
+      selectedPlanEl.textContent = plan;
+      selectedAmountEl.textContent = converted ? (currencySymbols[targetCurrency] || '') + converted.toFixed(2) : 'Contact us';
+      if(baseAmount>0){
+        payBtn.disabled = false;
+        payBtn.dataset.amount = converted.toFixed(2);
+        payBtn.dataset.plan = plan;
+        payBtn.dataset.currency = targetCurrency;
+      } else {
+        payBtn.disabled = true;
+        payBtn.removeAttribute('data-amount');
+      }
+    }
 
     priceCards.forEach(card => {
       card.addEventListener('click', () => {
         priceCards.forEach(c=>c.classList.remove('selected'));
         card.classList.add('selected');
-        const plan = card.dataset.plan || 'Plan';
-        const amount = parseFloat(card.dataset.amount) || 0;
-        selectedPlanEl.textContent = plan;
-        selectedAmountEl.textContent = amount ? '₹' + amount : 'Contact us';
-        if(amount>0){
-          payBtn.disabled = false;
-          payBtn.dataset.amount = amount;
-          payBtn.dataset.plan = plan;
-        } else {
-          payBtn.disabled = true;
-          payBtn.removeAttribute('data-amount');
-        }
+        updateSelectedDisplay(card);
       });
     });
+
+    // Update all card price displays when currency changes
+    function updateAllCardPrices() {
+      const target = currencySelect.value;
+      const sym = currencySymbols[target] || target + ' ';
+      priceCards.forEach(card => {
+        const base = parseFloat(card.dataset.amount) || 0;
+        const from = card.dataset.currency || 'USD';
+        const converted = convertAmount(base, from, target);
+        const el = card.querySelector('.card-price-display');
+        if (el) el.textContent = sym + converted.toFixed(2);
+      });
+      const sel = document.querySelector('.price-card.selected');
+      if (sel) updateSelectedDisplay(sel);
+    }
+
+    // When currency changes, refresh both card displays and summary
+    currencySelect.addEventListener('change', () => { updateAllCardPrices(); });
+
+    // Default to USD; switch to CAD/AUD for those locales
+    (function setDefaultCurrencyByLocale(){
+      const lang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+      if (lang.includes('en-ca')) currencySelect.value = 'CAD';
+      else if (lang.includes('en-au')) currencySelect.value = 'AUD';
+      else currencySelect.value = 'USD';
+      updateAllCardPrices();
+    })();
 
     // Proceed to Payment handler
     payBtn.addEventListener('click', ()=>{
@@ -309,6 +345,55 @@
 
     // Set current year
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Load PayPal SDK once; currency passed per-order so CAD/AUD/USD all work
+    (function loadPayPalSDK(){
+      const script = document.createElement('script');
+      script.src = 'https://www.paypal.com/sdk/js?client-id=AR5aMJDN1aJshbh5769VuR4uQH4p8ANvYcEmQSUmdTxEP2UUiM2MQf6iRzqrn4ct71J8GpAmaKCPwu9F&components=buttons&currency=USD&enable-funding=venmo,paylater';
+      script.async = true;
+      script.onload = initPayPalButtons;
+      document.head.appendChild(script);
+    })();
+
+    function initPayPalButtons(){
+      if(typeof paypal === 'undefined') return;
+
+      paypal.Buttons({
+        style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'pay' },
+        createOrder: function(data, actions){
+          const amount = payBtn.dataset.amount;
+          const plan = payBtn.dataset.plan || '';
+          const currency = payBtn.dataset.currency || currencySelect.value || 'USD';
+          // PayPal supports USD, CAD, AUD natively — INR falls back to USD equivalent
+          const paypalCurrency = ['USD','CAD','AUD'].includes(currency) ? currency : 'USD';
+          if(!amount) { alert('Please select a payable plan.'); return; }
+          return fetch('create_paypal_order.php', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ amount: amount, currency: paypalCurrency, item_name: 'Anger Management Training - ' + plan })
+          }).then(res=>res.json()).then(data=>{
+            if(data.id) return data.id;
+            throw new Error('Could not create order');
+          });
+        },
+        onApprove: function(data, actions){
+          return fetch('capture_paypal_order.php', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ orderID: data.orderID })
+          }).then(res=>res.json()).then(captureData=>{
+            if(captureData.status === 'COMPLETED' || captureData.status === 'PAYER_ACTION_REQUIRED'){
+              window.location.href = 'thank-you.html';
+            } else {
+              alert('Payment could not be completed. Please try again.');
+            }
+          }).catch(err=>{
+            console.error(err);
+            alert('Payment could not be completed.');
+          });
+        }
+      }).render('#paypal-button-container');
+    }
 
     // Accessible accordion polyfill: ensure keyboard support (details/summary is supported widely)
     // Lightweight improvements: close other details when one opens

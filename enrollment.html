@@ -432,23 +432,22 @@
             document.getElementById('coursePrice').textContent = enrollmentData.price.toFixed(2);
             document.getElementById('courseCurrency').textContent = '$';
             
-            // Generate enrollment ID and setup PayPal form
+            // Generate enrollment ID
             const enrollmentId = 'ENR-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
-            
-            // Store enrollment in database BEFORE payment
+
+            // Show PayPal buttons immediately — never gate on DB storage
+            setupPayPalForm(enrollmentId);
+
+            // Store in DB in the background (best-effort; capture_paypal_order.php handles missing records)
             storeEnrollmentInDatabase(enrollmentId);
         });
 
-        // Store enrollment in database via AJAX (outer scope so addEventListener closes cleanly)
+        // Background DB storage — failures are logged but never block payment
         async function storeEnrollmentInDatabase(enrollmentId) {
             try {
-                console.log('✓ Storing enrollment in database:', enrollmentId);
-                
                 const response = await fetch('process_enrollment.php', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         fullName: enrollmentData.fullName,
                         email: enrollmentData.email,
@@ -462,23 +461,14 @@
                         payment_status: 'pending'
                     })
                 });
-                
                 const result = await response.json();
-                
                 if (result.success) {
-                    console.log('✓ Enrollment stored in database successfully');
-                    setupPayPalForm(enrollmentId);
+                    console.log('✓ Enrollment stored in database:', enrollmentId);
                 } else {
-                    console.error('✗ Failed to store enrollment:', result);
-                    const errorMsg = document.getElementById('errorMessage');
-                    errorMsg.style.display = 'block';
-                    errorMsg.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error processing enrollment. Please try again.';
+                    console.warn('Enrollment DB storage failed (payment unaffected):', result);
                 }
             } catch (error) {
-                console.error('✗ Error storing enrollment:', error);
-                const errorMsg = document.getElementById('errorMessage');
-                errorMsg.style.display = 'block';
-                errorMsg.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error processing enrollment. Please try again.';
+                console.warn('Enrollment DB storage error (payment unaffected):', error);
             }
         }
 
@@ -501,11 +491,17 @@
             });
 
             try {
-                // Load config to get client id and currency
-                const cfgResp = await fetch('get_enrollment_config.php');
-                const cfg = await cfgResp.json();
-                const clientId = cfg.paypal_client_id || '';
-                const currency = cfg.currency || 'USD';
+                // Try to get client ID from server config; fall back to hardcoded sandbox ID
+                let clientId = 'AR5aMJDN1aJshbh5769VuR4uQH4p8ANvYcEmQSUmdTxEP2UUiM2MQf6iRzqrn4ct71J8GpAmaKCPwu9F';
+                let currency = 'USD';
+                try {
+                    const cfgResp = await fetch('get_enrollment_config.php');
+                    const cfg = await cfgResp.json();
+                    if (cfg.paypal_client_id) clientId = cfg.paypal_client_id;
+                    if (cfg.currency) currency = cfg.currency;
+                } catch (cfgErr) {
+                    console.warn('Could not fetch PayPal config, using default client ID:', cfgErr);
+                }
 
                 if (!clientId) {
                     console.warn('PayPal client id not configured. Falling back to classic redirect form.');
