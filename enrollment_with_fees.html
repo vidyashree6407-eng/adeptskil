@@ -253,6 +253,16 @@
             .inline-row, .form-row, .option-grid { grid-template-columns: 1fr; }
             .enrollment-card { padding: 25px; }
             .price-amount { font-size: 2rem; }
+
+            /* Improve visibility of pricing option labels on small screens */
+            .option-card { padding: 18px; }
+            .option-name { font-size: 1rem; color: #1f2d3d; }
+            .option-price { font-size: 1.4rem; font-weight: 800; color: #334155; }
+            .option-grid { gap: 14px; }
+
+            /* Ensure selected card text remains readable */
+            .option-card.selected .option-name,
+            .option-card.selected .option-price { color: #ffffff; }
         }
     </style>
 </head>

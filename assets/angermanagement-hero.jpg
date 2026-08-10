@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="h" x1="0" x2="1">
+      <stop offset="0" stop-color="#081029"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#h)" />
+  <circle cx="200" cy="220" r="120" fill="#667eea" opacity="0.18" />
+  <circle cx="980" cy="450" r="140" fill="#764ba2" opacity="0.14" />
+  <text x="600" y="360" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#fff" text-anchor="middle">Group Session</text>
+</svg>

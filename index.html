@@ -76,7 +76,20 @@
     <link rel="canonical" href="https://adeptskil.com/index.html">
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
+    <style>
+        /* Pricing cards responsive enhancements */
+        .pricing-grid > div { transition: none; }
+        .pricing-grid h3 { color: #1f2937; }
+
+        @media (max-width: 768px) {
+            .pricing-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+            .pricing-grid > div { padding: 18px !important; }
+            .pricing-grid h3 { font-size: 1.15rem !important; font-weight: 800 !important; color: #111827 !important; }
+            .pricing-grid p { font-size: 1rem !important; color: #475569 !important; }
+            .pricing-grid a { font-size: 0.95rem !important; }
+        }
+    </style>
+
 </head>
 <body>
     <!-- Navigation -->
@@ -403,7 +416,7 @@
                 <p style="font-size: 1.05rem; color: #64748b; max-width: 600px; margin: 0 auto; line-height: 1.6;">Choose from 4 pricing tiers for each of our 285+ courses - Standard, Early Bird, Virtual Standard, and Virtual Early Bird. Find the perfect option for your learning style and budget.</p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(5, minmax(160px, 1fr)); gap: 18px; margin-bottom: 3rem;">
+            <div class="pricing-grid" style="display: grid; grid-template-columns: repeat(5, minmax(160px, 1fr)); gap: 18px; margin-bottom: 3rem;">
                 <!-- Pricing Option 1: Standard Classroom -->
                 <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 16px rgba(0,0,0,0.06); border-top: 4px solid #667eea; transition: all 0.25s ease; cursor: pointer;" onclick="window.location.href='courses.html'; return false;">
                     <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 6px 12px; border-radius: 16px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; display: inline-block; margin-bottom: 10px; letter-spacing: 0.8px;">Most Popular</div>

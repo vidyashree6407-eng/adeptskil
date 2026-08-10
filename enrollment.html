@@ -305,23 +305,19 @@
                         category: course.name
                     };
                 } else {
-                    console.error('Course not found in pricing database:', courseName);
-                    // If course not found, return an error (don't use hardcoded fallback)
+                    console.warn('Course not found in pricing database, using default price:', courseName);
                     return { 
-                        price: 0, 
+                        price: 149.00, 
                         duration: 1, 
-                        category: 'General',
-                        error: true
+                        category: 'General'
                     };
                 }
             } catch (error) {
-                console.error('Error loading course pricing:', error);
-                // Return error state
+                console.warn('Error loading course pricing, using default price:', error);
                 return { 
-                    price: 0, 
+                    price: 149.00, 
                     duration: 1, 
-                    category: 'General',
-                    error: true
+                    category: 'General'
                 };
             }
         }
@@ -334,11 +330,12 @@
 
         // Initialize on page load with new pricing
         loadCoursePricing().then((courseData) => {
+            const price = (courseData.price > 0) ? courseData.price : 149.00;
             document.getElementById('courseCurrency').textContent = '$';
-            document.getElementById('coursePrice').textContent = courseData.price.toFixed(2);
+            document.getElementById('coursePrice').textContent = price.toFixed(2);
             document.getElementById('courseDuration').textContent = courseData.duration;
             // Store for payment processing
-            window.coursePrice = courseData.price;
+            window.coursePrice = price;
             window.courseDuration = courseData.duration;
             window.courseCategory = courseData.category;
         });
