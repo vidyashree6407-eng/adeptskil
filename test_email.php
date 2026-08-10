@@ -101,24 +101,27 @@ body { font-family: Arial, sans-serif; color: #333; }
 </body>
 </html>
 MSG;
+    
         
-        $headers = "MIME-Version: 1.0\r\n";
-        $headers .= "Content-type: text/html; charset=UTF-8\r\n";
-        $headers .= "From: info@adeptskil.com\r\n";
-        
-        $result = mail($test_email, $subject, $message, $headers);
-        
-        if ($result) {
-            echo '<div style="background: #d1fae5; border-left: 4px solid #10b981; padding: 15px; margin-top: 10px; border-radius: 4px;">';
-            echo '<p class="ok">✓ Test email sent successfully to ' . $test_email . '</p>';
-            echo '<p>Check your inbox and spam folder. If you received it, your mail system is working!</p>';
-            echo '</div>';
-        } else {
-            echo '<div style="background: #fee2e2; border-left: 4px solid #ef4444; padding: 15px; margin-top: 10px; border-radius: 4px;">';
-            echo '<p class="error">✗ Failed to send test email</p>';
-            echo '<p>Your PHP mail() function may not be configured correctly. Check your server\'s mail service.</p>';
-            echo '</div>';
-        }
+        $result = sendEmail(
+    $test_email,
+    $subject,
+    $message,
+    ADMIN_EMAIL,
+    ADMIN_EMAIL
+);
+
+if ($result) {
+    echo '<div style="background:#d1fae5; border-left:4px solid #10b981; padding:15px;">';
+    echo '<p class="ok">✓ SMTP test email sent successfully to ' . htmlspecialchars($test_email) . '</p>';
+    echo '<p>Check the inbox and spam folder.</p>';
+    echo '</div>';
+} else {
+    echo '<div style="background:#fee2e2; border-left:4px solid #ef4444; padding:15px;">';
+    echo '<p class="error">✗ SMTP test email failed.</p>';
+    echo '<p>Check the SMTP error log.</p>';
+    echo '</div>';
+}
     } else {
         echo '<p class="error">✗ Invalid email address</p>';
     }
