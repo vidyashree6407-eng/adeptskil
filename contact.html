@@ -20,7 +20,6 @@
     <link rel="canonical" href="https://adeptskil.com/contact.html">
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
         /* Keep only generic form/button and other sections; hero and contact layout come from styles.css */
         .contact-section {
@@ -495,74 +494,9 @@
                 </div>
             </div>
         </footer>
-        <script>
-            (function(){
-                // Initialize EmailJS when user provides their Public ID.
-                // Replace 'YOUR_PUBLIC_KEY' with your actual EmailJS public/user ID.
-                if(window.emailjs){
-                try{ emailjs.init('l8ayR9m2uuj6AzDGW'); }catch(e){console.warn('EmailJS init failed', e); }
-            }
-
-                // Simple form handler that sends form values to EmailJS template.
-                var form = document.getElementById('contactForm');
-                if(form){
-                    form.addEventListener('submit', function(e){
-                        e.preventDefault();
-                        var submitBtn = form.querySelector('button[type="submit"]');
-                        var successMsg = document.getElementById('successMsg');
-                        var errorMsg = document.getElementById('errorMsg');
-                        successMsg.style.display = 'none'; errorMsg.style.display = 'none';
-                        if(submitBtn) submitBtn.disabled = true;
-
-                        var templateParams = (function(){
-                            var name = (document.getElementById('name')||{value:''}).value || '';
-                            var email = (document.getElementById('email')||{value:''}).value || '';
-                            var phone = (document.getElementById('phone')||{value:''}).value || '';
-                            var inquiry = (document.getElementById('inquiry-type')||{value:''}).value || '';
-                            var message = (document.getElementById('message')||{value:''}).value || '';
-                            // Send multiple variable names so EmailJS template picks up whichever you used.
-                            return {
-                                from_name: name,
-                                name: name,
-                                reply_to: email,
-                                email: email,
-                                phone: phone,
-                                inquiry_type: inquiry,
-                                inquiryType: inquiry,
-                                query_type: inquiry,
-                                message: message
-                            };
-                        })();
-
-                        // Using provided Service ID and Template ID.
-                        if(window.emailjs){
-                            emailjs.send('service_tpn7p55', 'template_nty5bqo', templateParams)
-                            .then(function(response){
-                                if(successMsg){
-                                    successMsg.style.display = 'block';
-                                    try{ successMsg.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
-                                    // Auto-hide after 6 seconds
-                                    setTimeout(function(){ successMsg.style.display = 'none'; }, 6000);
-                                }
-                                form.reset();
-                                if(errorMsg) { errorMsg.style.display = 'none'; }
-                                if(submitBtn) submitBtn.disabled = false;
-                            }, function(err){
-                                if(errorMsg) { errorMsg.textContent = 'Failed to send message. Please try again later.'; errorMsg.style.display = 'block'; }
-                                if(submitBtn) submitBtn.disabled = false;
-                            });
-                        }else{
-                            if(errorMsg) { errorMsg.textContent = 'Email service not loaded.'; errorMsg.style.display = 'block'; }
-                            if(submitBtn) submitBtn.disabled = false;
-                        }
-                    });
-                }
-            })();
-        </script>
-
     <script src="script.js"></script>
     <script>
-        // Contact form submission with localStorage
+        // Submit contact form through the server-side SMTP endpoint.
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -600,41 +534,41 @@
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
             
             try {
-                // Create contact record
                 const contactData = {
                     name: name,
                     email: email,
                     phone: phone,
-                    inquiryType: inquiryType,
-                    message: message,
-                    timestamp: new Date().toISOString()
+                    inquiry_type: inquiryType,
+                    message: message
                 };
-                
-                // Save to localStorage
-                let contacts = JSON.parse(localStorage.getItem('adeptskil_contacts') || '[]');
-                contacts.push(contactData);
-                localStorage.setItem('adeptskil_contacts', JSON.stringify(contacts));
-                
-                // Try to send to server (non-blocking)
+
                 fetch('./process_contact.php', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(contactData)
-                }).catch(() => {
-                    console.log('Server unavailable, saved locally');
+                    headers: { 'Accept': 'application/json' },
+                    body: new URLSearchParams(contactData)
+                })
+                .then(async function(response) {
+                    const result = await response.json();
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || 'Unable to send message.');
+                    }
+
+                    successMsg.style.display = 'block';
+                    document.getElementById('contactForm').reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Send Message';
+
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 5000);
+                })
+                .catch(function(error) {
+                    console.error('Contact form error:', error);
+                    errorMsg.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + error.message;
+                    errorMsg.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Send Message';
                 });
-                
-                // Show success
-                successMsg.style.display = 'block';
-                this.reset();
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = 'Send Message';
-                
-                // Auto-hide success message after 5 seconds
-                setTimeout(() => {
-                    successMsg.style.display = 'none';
-                }, 5000);
-                
             } catch (error) {
                 console.error('Error:', error);
                 errorMsg.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Something went wrong. Please try again.';
@@ -642,8 +576,6 @@
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = 'Send Message';
             }
-        });
-            });
         });
 
         // FAQ accordion functionality

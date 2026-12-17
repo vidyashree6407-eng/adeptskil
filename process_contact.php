@@ -115,24 +115,3 @@ function logContactSubmission($name, $email, $phone, $inquiry_type, $message, $m
 }
 
 exit;
-
-/**
- * Log contact form submissions
- */
-function logContactSubmission($name, $email, $phone, $inquiry_type, $message, $mail_sent) {
-    $log_file = __DIR__ . '/contact_submissions.log';
-    $status = $mail_sent ? 'SUCCESS' : 'FAILED';
-    $log_entry = sprintf(
-        "[%s] %s - Name: %s | Email: %s | Phone: %s | Inquiry Type: %s | Message Length: %d\n",
-        date('Y-m-d H:i:s'),
-        $status,
-        $name,
-        $email,
-        $phone ?: 'N/A',
-        $inquiry_type,
-        strlen($message)
-    );
-    
-    error_log($log_entry, 3, $log_file);
-}
-?>
